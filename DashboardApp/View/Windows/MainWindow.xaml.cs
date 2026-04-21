@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿using DashboardApp.View.Pages;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -23,7 +24,12 @@ namespace DashboardApp
 
         private void DashboardBtn_Click(object sender, RoutedEventArgs e)
         {
+            MainFrame.Navigate(new DashboardPage());
+        }
 
+        private void FridgesBtn_Click(object sender, RoutedEventArgs e)
+        {
+            MainFrame.Navigate(new FridgesPage());
         }
     }
 }

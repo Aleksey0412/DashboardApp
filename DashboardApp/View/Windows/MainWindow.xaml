@@ -13,8 +13,9 @@
             <RowDefinition Height="10"/>
             <RowDefinition Height="1*"/>
         </Grid.RowDefinitions>
-        <!--Меню-->
-        <Border Padding="10" Background="Gray">
+
+        <!-- Меню -->
+        <Border Background="#eee">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="auto"/>
@@ -23,11 +24,18 @@
                     <ColumnDefinition Width="1*"/>
                 </Grid.ColumnDefinitions>
 
-                <Button Name="DashboardBtn" Content="Главная" Click="DashboardBtn_Click" />
-                <Button Name="FridgesBtn" Content="Морозильные камеры" Grid.Column="2" />
+                <Button Name="DashboardBtn"
+                        Content="Главная"
+                        Click="DashboardBtn_Click"/>
+
+                <Button Name="FridgesBtn" Grid.Column="2"
+                        Content="Морозильные камеры" Click="FridgesBtn_Click">
+
+                </Button>
             </Grid>
         </Border>
-        
-        <!--Страничная навигация-->
+        <!-- Страница навигации -->
+        <Frame Name="MainFrame" Grid.Row="2"
+               NavigationUIVisibility="Hidden"/>
     </Grid>
 </Window>
