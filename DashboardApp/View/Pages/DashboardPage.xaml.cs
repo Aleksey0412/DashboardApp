@@ -24,29 +24,29 @@ namespace DashboardApp.View.Pages
         public DashboardPage()
         {
             InitializeComponent();
-
             LoadData();
+
         }
-        public void LoadData()
+
+        private void LoadData()
         {
-            //общее кол-во
-
-            //Морозильные аппараты
-            FridgeCountTbl.Text = App.context.Warehouses.Count().ToString();
-            //Товар
-            FridgeCountTb1l.Text = App.context.Products.Count().ToString();
-            //Поставщики
-            FridgeCountTb2l.Text = App.context.Suppliers.Count().ToString();
-
-            //Кол-во объема
+            FridgeCountTbl.Text = App.context.Fridges.Count().ToString();
+            SupplierCountTbl.Text = App.context.Suppliers.Count().ToString();
+            ProductCountTbl.Text = App.context.Products.Count().ToString();
 
             //Весь доступный обьем
-            FridgeCountTb3l.Text = App.context.Fridges.Sum(fridge => fridge.TotalVolume).ToString("F0") + " л";
+            GeneralCountTbl.Text = App.context.Fridges.Sum(fridge => fridge.TotalVolume).ToString("F0") + " л";
             //Занято
-            FridgeCountTb5l.Text = App.context.Fridges.Sum(fridge => fridge.UsedVolume).ToString("F0") + " л";
+            FreeCountTbl.Text = App.context.Fridges.Sum(fridge => fridge.UsedVolume).ToString("F0") + " л";
             //Свободно
-            FridgeCountTb4l.Text = App.context.Fridges.Sum(fridge => fridge.TotalVolume - fridge.UsedVolume).ToString("F0") + " л";
-        }
+            BusyCountTbl.Text = App.context.Fridges.Sum(fridge => fridge.TotalVolume - fridge.UsedVolume).ToString("F0") + " л";
 
+            //Накладные
+            CurrentYearReceiptTbl.Text = App.context.Receipts.Count(receipt => receipt.Date.Year == DateTime.Now.Year).ToString();
+            //Среднее значение накладной
+            AverageProductInReceiptTbl.Text = App.context.Receipts.Average( receipt => (double)receipt.ProductReceipts.Count()).ToString("F0");
+            // общее кол-во накладных
+            ProductInReceiptTbl.Text = App.context.ProductReceipts.Count().ToString();
+        }
     }
 }
