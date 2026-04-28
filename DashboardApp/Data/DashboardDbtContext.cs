@@ -77,6 +77,8 @@ public partial class DashboardDbtContext : DbContext
         {
             entity.ToTable("ProductReceipt");
 
+            entity.Property(e => e.UnitPrice).HasColumnType("decimal(18, 2)");
+
             entity.HasOne(d => d.Fridge).WithMany(p => p.ProductReceipts)
                 .HasForeignKey(d => d.FridgeId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
