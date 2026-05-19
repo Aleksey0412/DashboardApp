@@ -31,4 +31,6 @@ public partial class ProductReceipt
     public virtual Product Product { get; set; } = null!;
 
     public virtual Receipt Receipt { get; set; } = null!;
+
+
 }

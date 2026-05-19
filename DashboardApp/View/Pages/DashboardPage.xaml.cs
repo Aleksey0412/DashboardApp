@@ -1,4 +1,7 @@
 ﻿using DashboardApp.Models;
+using LiveChartsCore.SkiaSharpView;
+using LiveChartsCore.SkiaSharpView.Painting;
+using SkiaSharp;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -25,7 +28,7 @@ namespace DashboardApp.View.Pages
         {
             InitializeComponent();
             LoadData();
-
+            LoadChart();
         }
 
         private void LoadData()
@@ -48,5 +51,38 @@ namespace DashboardApp.View.Pages
             // общее кол-во накладных
             ProductInReceiptTbl.Text = App.context.ProductReceipts.Count().ToString();
         }
+
+        private void LoadChart()
+        {
+            //Получаем коллекцию записей
+            List<ProductReceipt> productReceipts = App.context.ProductReceipts.ToList();
+
+            //Настройка графика (столбцов)
+            ColumnSeries<decimal> series = new ColumnSeries<decimal>()
+            {
+                Name = "Затраты",
+                Values = productReceipts.Select(pr => pr.TotalPrice).ToArray(),
+                Fill = new SolidColorPaint(new SKColor(49, 42, 64))
+            };
+
+            //Настройка оси X
+            Axis xAxis = new Axis
+            {
+                Labels = productReceipts.Select(pr => pr.Receipt.Date.ToString()).ToArray(),
+            };
+
+            //Настройка оси Y
+            Axis yAxis = new Axis
+            {
+                Labeler = value => value.ToString()
+            };
+
+            Chart.Series = [series]; //если у коллекции поставить квадратные скобки,то произойдет быстрое создание массива
+            Chart.XAxes = [xAxis];
+            Chart.XAxes = [yAxis];
+
+
+        }
+
     }
 }

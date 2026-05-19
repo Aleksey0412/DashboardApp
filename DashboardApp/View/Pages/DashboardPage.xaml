@@ -4,6 +4,7 @@
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:DashboardApp.View.Pages"
+      xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.WPF;assembly=LiveChartsCore.SkiaSharpView.WPF"
       mc:Ignorable="d" 
       d:DesignHeight="614" d:DesignWidth="1280"
       Title="Дашборд">
@@ -130,9 +131,15 @@
             </Grid>
         </Expander>
 
-        <Expander Header="Затраты по поставщикам" Grid.Row="6" >
+        <Expander Header="Затраты по поставщикам" Grid.Row="6" FontSize="20" >
 
-            
+            <Grid>
+                <ScrollViewer Padding="10">
+                    <lvc:CartesianChart Name="Chart" ZoomMode="None" />
+                </ScrollViewer>
+                
+
+            </Grid>
         </Expander>
 
     </Grid>
